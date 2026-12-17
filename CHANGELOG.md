@@ -1,3 +1,12 @@
+## [1.8.3](https://github.com/gkalian/amuzing-subs-calendar/compare/v1.8.2...v1.8.3) (2026-12-17)
+
+### Bug Fixes
+
+* libs update [skip ci] ([d6384b5](https://github.com/gkalian/amuzing-subs-calendar/commit/d6384b5586ac834f4b00c875498ee206bc9e2fcf))
+* reset subscription dialog during render, not in effects ([2f6441c](https://github.com/gkalian/amuzing-subs-calendar/commit/2f6441cfb3a36cc1c9de1e6d0ccd888b06ff380e))
+* update libs ([5b70558](https://github.com/gkalian/amuzing-subs-calendar/commit/5b7055830b063b3342b1cb68f9c516e78db2d08d))
+* update renovate config ([75f44e8](https://github.com/gkalian/amuzing-subs-calendar/commit/75f44e825221b6062305235550f576dd2d563e20))
+
 ## [1.8.2](https://github.com/gkalian/amuzing-subs-calendar/compare/v1.8.1...v1.8.2) (2026-11-01)
 
 
