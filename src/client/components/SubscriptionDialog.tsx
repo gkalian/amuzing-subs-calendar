@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import DatePicker from './DatePicker';
 import Modal from './forms/Modal';
@@ -67,10 +67,31 @@ function SubscriptionDialog({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Initialize/reset values when the dialog opens or switches to another entry.
+  // Initialize/reset values when the dialog opens, closes or switches to another entry.
+  // Done during render, not in an effect (React's "adjusting state when a prop changes"),
+  // so the form never renders once with stale values.
   // Deliberately keyed on initial?.id, not the object, so re-renders don't wipe user input.
-  useEffect(() => {
-    if (!open) return;
+  const formKey = open ? `${mode}:${initial?.id ?? ''}` : null;
+  const [prevFormKey, setPrevFormKey] = useState<string | null>(null);
+  if (formKey !== prevFormKey) {
+    setPrevFormKey(formKey);
+    if (formKey === null) {
+      // Closed: drop the search text and the picked service
+      setQuery('');
+      setSelectedSub('');
+    } else {
+      resetForm();
+    }
+  }
+
+  // Follow the app's currency when it changes
+  const [prevCurrency, setPrevCurrency] = useState<Currency>(currency);
+  if (currency !== prevCurrency) {
+    setPrevCurrency(currency);
+    setCurr(currency);
+  }
+
+  function resetForm() {
     setSaveError(null);
     if (mode === 'edit' && initial) {
       setDate(initial.startDate);
@@ -94,8 +115,7 @@ function SubscriptionDialog({
       setQuery('');
       setMonthly(false);
     }
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- reset only on open / entry change
-  }, [open, mode, initial?.id]);
+  }
 
   // Escape is handled by Modal
 
@@ -111,16 +131,6 @@ function SubscriptionDialog({
       setBusy(false);
     }
   }
-
-  useEffect(() => setCurr(currency), [currency]);
-
-  // Reset search text and close service dropdown when dialog closes
-  useEffect(() => {
-    if (!open) {
-      setQuery('');
-      setSelectedSub('');
-    }
-  }, [open]);
 
   // No manual outside click; handled by Dropdown/Autocomplete primitives
 
